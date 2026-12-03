@@ -45,17 +45,27 @@ const es = {
   contacto,
 
   perfil:
-    "Estudiante de último año de Ingeniería en Sistemas y Redes Informáticas y desarrollador de software full stack. Desde 2024 construyo aplicaciones web que digitalizan la operación de negocios reales —órdenes de trabajo, inventarios, facturación y cuentas por cobrar— y me hago cargo del ciclo completo: análisis del proceso, desarrollo, despliegue en servidor y mantenimiento. Tres sistemas en producción y en uso diario, el más reciente para un cliente del sector construcción.",
+    "Estudiante de último año de Ingeniería en Sistemas y Redes Informáticas y desarrollador de software full stack. Desde 2024 construyo aplicaciones web que digitalizan la operación de negocios reales —órdenes de trabajo, inventarios, facturación y cuentas por cobrar— y me hago cargo del ciclo completo: análisis del proceso, desarrollo, despliegue en servidor y mantenimiento. Tres sistemas en producción y en uso diario, dos de ellos para clientes externos.",
 
   experiencia: [
+    {
+      titulo: "ClimaTech — Sitio público y sistema de operación",
+      contexto: "ClimaTech Servicios y Mantenimiento · La Unión, El Salvador",
+      periodo: "2026 — En producción",
+      logros: [
+        "Landing pública en Astro como HTML estático y panel administrativo en React, cada uno en su subdominio.",
+        "Siete módulos sobre Firestore —citas, cotizaciones, cobros, inventario, planilla— en reemplazo de WhatsApp.",
+        "Seguridad sin backend propio: reglas de Firestore con roles separados, migración automática de perfiles y creación de usuarios sin perder la sesión del administrador.",
+      ],
+      stack: "Astro · React · TypeScript · Firebase · Firestore · Vercel",
+    },
     {
       titulo: "ID Inventory — Control de inventario para obra",
       contexto: "Cliente del sector construcción · El Salvador",
       periodo: "2026 — En producción",
       logros: [
         "Auditoría de la base de datos y del modelo de seguridad de un sistema ya en producción: 27 tablas con RLS, 40 políticas y 31 funciones.",
-        "Operación sin conexión para bodegueros en obras con cobertura intermitente: cola en IndexedDB con reintentos escalonados e idempotencia garantizada.",
-        "Sincronización automática al recuperar señal, con emisión y archivo de los comprobantes correspondientes.",
+        "Operación sin conexión en obras sin cobertura: cola en IndexedDB con reintentos escalonados, idempotencia garantizada y sincronización automática al recuperar la señal.",
         "Seis defectos preexistentes detectados y corregidos, verificados en producción, y entrega documentada con manuales de usuario, administración y técnico.",
       ],
       stack: "PWA · Supabase · PostgreSQL · IndexedDB · Service Worker · Vercel",
@@ -70,16 +80,6 @@ const es = {
         "Sistema de anulación con auditoría (usuario, fecha y motivo) en lugar de borrado, para conservar la trazabilidad contable.",
       ],
       stack: "React · Node.js · Express · SQLite · JWT · nginx · PM2 · Linux",
-    },
-    {
-      titulo: "Distribuidora de Huevos Escobar — Sistema de ventas e inventario",
-      contexto: "Proyecto propio",
-      periodo: "2025 — En producción",
-      logros: [
-        "Ventas, control de inventario y cuentas por cobrar en reemplazo del registro manual diario, con venta, stock y saldo del cliente siempre consistentes entre sí.",
-        "Autenticación con JWT y contraseñas cifradas, con roles separados para administración y operación.",
-      ],
-      stack: "JavaScript (ES Modules) · Node.js · Express · SQLite · JWT · CSS",
     },
   ],
 
@@ -163,17 +163,27 @@ const en = {
   contacto,
 
   perfil:
-    "Final-year Computer Systems and Networks Engineering student and full stack software developer. Since 2024 I have been building web applications that digitise how real businesses operate —work orders, inventory, invoicing and accounts receivable— and I own the whole cycle: process analysis, development, server deployment and maintenance. Three systems in production and in daily use, the most recent one for a client in the construction sector.",
+    "Final-year Computer Systems and Networks Engineering student and full stack software developer. Since 2024 I have been building web applications that digitise how real businesses operate —work orders, inventory, invoicing and accounts receivable— and I own the whole cycle: process analysis, development, server deployment and maintenance. Three systems in production and in daily use, two of them for external clients.",
 
   experiencia: [
+    {
+      titulo: "ClimaTech — Public site and operations system",
+      contexto: "ClimaTech Servicios y Mantenimiento · La Unión, El Salvador",
+      periodo: "2026 — In production",
+      logros: [
+        "A public landing in Astro as static HTML and a React admin panel, each on its own subdomain.",
+        "Seven modules on Firestore —appointments, quotes, payments, stock, payroll— replacing WhatsApp.",
+        "Security with no back end of my own: Firestore rules with separate roles, an automatic profile migration, and user creation that never drops the administrator's session.",
+      ],
+      stack: "Astro · React · TypeScript · Firebase · Firestore · Vercel",
+    },
     {
       titulo: "ID Inventory — Site inventory control",
       contexto: "Client in the construction sector · El Salvador",
       periodo: "2026 — In production",
       logros: [
         "Audit of the database and the security model of a system already in production: 27 tables with RLS, 40 policies and 31 functions.",
-        "Offline operation for warehouse staff on sites with patchy coverage: an IndexedDB queue with staggered retries and guaranteed idempotency.",
-        "Automatic sync once the signal returns, issuing and filing the matching receipts.",
+        "Offline operation on sites with no coverage: an IndexedDB queue with staggered retries, guaranteed idempotency and automatic sync once the signal returns.",
         "Six pre-existing defects found and fixed, verified in production, and a documented handover with user, administration and technical manuals.",
       ],
       stack: "PWA · Supabase · PostgreSQL · IndexedDB · Service Worker · Vercel",
@@ -188,16 +198,6 @@ const en = {
         "Records are voided with an audit trail (user, date and reason) instead of deleted, so the accounting history stays intact.",
       ],
       stack: "React · Node.js · Express · SQLite · JWT · nginx · PM2 · Linux",
-    },
-    {
-      titulo: "Distribuidora de Huevos Escobar — Sales and inventory system",
-      contexto: "Personal project",
-      periodo: "2025 — In production",
-      logros: [
-        "Sales, inventory control and accounts receivable in place of the daily paper records, with the sale, the stock and the customer's balance always consistent with each other.",
-        "JWT authentication with hashed passwords, and separate roles for administration and day-to-day operation.",
-      ],
-      stack: "JavaScript (ES Modules) · Node.js · Express · SQLite · JWT · CSS",
     },
   ],
 
