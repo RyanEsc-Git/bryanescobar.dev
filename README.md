@@ -4,7 +4,7 @@
 ![React](https://img.shields.io/badge/React-19-61DAFB?style=flat&logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat&logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=flat&logo=tailwindcss&logoColor=white)
-![Versión](https://img.shields.io/badge/versión-1.7.1-2563EB?style=flat)
+![Versión](https://img.shields.io/badge/versión-1.7.2-2563EB?style=flat)
 ![Idiomas](https://img.shields.io/badge/idiomas-ES%20·%20EN-2563EB?style=flat)
 ![Contenido](https://img.shields.io/badge/contenido-©%20Bryan%20Escobar-27272A?style=flat)
 
@@ -379,6 +379,7 @@ El generador (Satori) exige que cada `div` con más de un hijo tenga `display: f
 
 | Versión | Fecha | Cambios |
 |---|---|---|
+| 1.7.2 | Diciembre 2026 | ClimaTech deja de mostrarse con la portada de marca: el caso de estudio ya enseña la landing real que está en producción |
 | 1.7.1 | Diciembre 2026 | ClimaTech sustituye a Distribuidora en los dos CV: es trabajo de cliente y en producción, y el CV sigue siendo de una página |
 | 1.7.0 | Diciembre 2026 | ClimaTech: caso de estudio completo en los dos idiomas, primer proyecto con enlace al sitio en vivo, y script para generar las portadas de marca |
 | 1.6.2 | Noviembre 2026 | ID Inventory entra en los dos CV como trabajo más reciente, y el generador avisa si el PDF se desborda a una segunda página |

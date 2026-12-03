@@ -10,6 +10,9 @@ export const climatech: Project = {
   client: "ClimaTech Servicios y Mantenimiento · La Unión, El Salvador",
   stack: ["Astro", "React", "TypeScript", "Firebase", "Firestore", "Vercel"],
   cover: "/projects/cover-climatech.png",
+  screenshot: "/projects/shot-climatech.png",
+  screenshotAlt:
+    "Inicio de la landing de ClimaTech: titular de servicios, tarjeta de cotización por escrito y franja de cifras del negocio",
   coverAlt:
     "Portada del proyecto ClimaTech: sitio público y sistema interno de operación",
   featured: true,
