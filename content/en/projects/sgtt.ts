@@ -16,7 +16,7 @@ export const sgtt: Project = {
   coverAlt:
     "Cover of SGTT, the workshop management system: orders, inventory and collections",
   featured: true,
-  order: 3,
+  order: 4,
   status: "production",
   links: {},
   metrics: [

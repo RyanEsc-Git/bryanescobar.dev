@@ -16,7 +16,7 @@ export const distribuidoraHuevos: Project = {
   coverAlt:
     "Captura de la pantalla de ventas del sistema de distribuidora mostrando productos, clientes y saldos",
   featured: true,
-  order: 4,
+  order: 5,
   status: "production",
   links: {},
   metrics: [

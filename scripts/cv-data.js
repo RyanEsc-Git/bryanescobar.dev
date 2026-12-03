@@ -45,16 +45,27 @@ const es = {
   contacto,
 
   perfil:
-    "Estudiante de último año de Ingeniería en Sistemas y Redes Informáticas y desarrollador de software full stack. Construyo aplicaciones web que digitalizan la operación de negocios reales —órdenes de trabajo, inventarios, facturación y cuentas por cobrar— y me hago cargo del ciclo completo: análisis del proceso, desarrollo, despliegue en servidor y mantenimiento. Dos de mis sistemas están hoy en producción y en uso diario.",
+    "Estudiante de último año de Ingeniería en Sistemas y Redes Informáticas y desarrollador de software full stack. Desde 2024 construyo aplicaciones web que digitalizan la operación de negocios reales —órdenes de trabajo, inventarios, facturación y cuentas por cobrar— y me hago cargo del ciclo completo: análisis del proceso, desarrollo, despliegue en servidor y mantenimiento. Tres sistemas en producción y en uso diario, el más reciente para un cliente del sector construcción.",
 
   experiencia: [
+    {
+      titulo: "ID Inventory — Control de inventario para obra",
+      contexto: "Cliente del sector construcción · El Salvador",
+      periodo: "2026 — En producción",
+      logros: [
+        "Auditoría de la base de datos y del modelo de seguridad de un sistema ya en producción: 27 tablas con RLS, 40 políticas y 31 funciones.",
+        "Operación sin conexión para bodegueros en obras con cobertura intermitente: cola en IndexedDB con reintentos escalonados e idempotencia garantizada.",
+        "Sincronización automática al recuperar señal, con emisión y archivo de los comprobantes correspondientes.",
+        "Seis defectos preexistentes detectados y corregidos, verificados en producción, y entrega documentada con manuales de usuario, administración y técnico.",
+      ],
+      stack: "PWA · Supabase · PostgreSQL · IndexedDB · Service Worker · Vercel",
+    },
     {
       titulo: "SGTT — Sistema de Gestión para Taller",
       contexto: "Taller Tony · Proyecto propio",
       periodo: "2026 — En producción",
       logros: [
-        "Análisis del proceso operativo del taller y modelado completo de la base de datos.",
-        "Desarrollo del frontend en React y de la API REST en Node.js/Express sobre SQLite.",
+        "Análisis del proceso operativo del taller, modelado de la base de datos y desarrollo del frontend en React con API REST en Node.js/Express sobre SQLite.",
         "Despliegue en servidor Linux (VPS) con nginx como reverse proxy, HTTPS, PM2 y respaldos automáticos diarios.",
         "Sistema de anulación con auditoría (usuario, fecha y motivo) en lugar de borrado, para conservar la trazabilidad contable.",
       ],
@@ -65,21 +76,10 @@ const es = {
       contexto: "Proyecto propio",
       periodo: "2025 — En producción",
       logros: [
-        "Sistema de ventas, control de inventario y cuentas por cobrar que reemplazó el registro manual diario del negocio.",
-        "Diseño de la operación para que venta, inventario y saldo del cliente se actualicen de forma consistente.",
+        "Ventas, control de inventario y cuentas por cobrar en reemplazo del registro manual diario, con venta, stock y saldo del cliente siempre consistentes entre sí.",
         "Autenticación con JWT y contraseñas cifradas, con roles separados para administración y operación.",
       ],
       stack: "JavaScript (ES Modules) · Node.js · Express · SQLite · JWT · CSS",
-    },
-    {
-      titulo: "Desarrollo web y automatización de procesos",
-      contexto: "Proyectos independientes",
-      periodo: "2024 — presente",
-      logros: [
-        "Desarrollo de soluciones web a la medida para negocios pequeños, enfocadas en digitalizar procesos manuales y reducir errores de registro.",
-        "Análisis de requisitos con los usuarios, desarrollo full stack, despliegue en producción y capacitación.",
-      ],
-      stack: "JavaScript · Node.js · SQL · Git · Linux",
     },
   ],
 
@@ -163,16 +163,27 @@ const en = {
   contacto,
 
   perfil:
-    "Final-year Computer Systems and Networks Engineering student and full stack software developer. I build web applications that digitise how real businesses operate —work orders, inventory, invoicing and accounts receivable— and I own the whole cycle: process analysis, development, server deployment and maintenance. Two of my systems are in production and in daily use today.",
+    "Final-year Computer Systems and Networks Engineering student and full stack software developer. Since 2024 I have been building web applications that digitise how real businesses operate —work orders, inventory, invoicing and accounts receivable— and I own the whole cycle: process analysis, development, server deployment and maintenance. Three systems in production and in daily use, the most recent one for a client in the construction sector.",
 
   experiencia: [
+    {
+      titulo: "ID Inventory — Site inventory control",
+      contexto: "Client in the construction sector · El Salvador",
+      periodo: "2026 — In production",
+      logros: [
+        "Audit of the database and the security model of a system already in production: 27 tables with RLS, 40 policies and 31 functions.",
+        "Offline operation for warehouse staff on sites with patchy coverage: an IndexedDB queue with staggered retries and guaranteed idempotency.",
+        "Automatic sync once the signal returns, issuing and filing the matching receipts.",
+        "Six pre-existing defects found and fixed, verified in production, and a documented handover with user, administration and technical manuals.",
+      ],
+      stack: "PWA · Supabase · PostgreSQL · IndexedDB · Service Worker · Vercel",
+    },
     {
       titulo: "SGTT — Workshop Management System",
       contexto: "Taller Tony · Personal project",
       periodo: "2026 — In production",
       logros: [
-        "Analysed the workshop's operating process and modelled the complete database.",
-        "Built the React frontend and the Node.js/Express REST API on top of SQLite.",
+        "Analysed the workshop's operating process, modelled the database and built the React frontend with a Node.js/Express REST API on top of SQLite.",
         "Deployed to a Linux VPS with nginx as a reverse proxy, HTTPS, PM2 and automated daily backups.",
         "Records are voided with an audit trail (user, date and reason) instead of deleted, so the accounting history stays intact.",
       ],
@@ -183,21 +194,10 @@ const en = {
       contexto: "Personal project",
       periodo: "2025 — In production",
       logros: [
-        "Sales, inventory control and accounts receivable system that replaced the business's daily paper records.",
-        "Designed the flow so a sale, the stock and the customer's balance always stay consistent with each other.",
+        "Sales, inventory control and accounts receivable in place of the daily paper records, with the sale, the stock and the customer's balance always consistent with each other.",
         "JWT authentication with hashed passwords, and separate roles for administration and day-to-day operation.",
       ],
       stack: "JavaScript (ES Modules) · Node.js · Express · SQLite · JWT · CSS",
-    },
-    {
-      titulo: "Web development and process automation",
-      contexto: "Independent projects",
-      periodo: "2024 — present",
-      logros: [
-        "Custom web solutions for small businesses, aimed at digitising manual processes and cutting data-entry errors.",
-        "Requirements gathering with the users, full stack development, production deployment and training.",
-      ],
-      stack: "JavaScript · Node.js · SQL · Git · Linux",
     },
   ],
 

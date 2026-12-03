@@ -16,7 +16,7 @@ export const tallerTonyLanding: Project = {
   coverAlt:
     "Cover of the Taller Tony landing page, with the workshop name over a row of vehicles",
   featured: true,
-  order: 2,
+  order: 3,
   status: "finished",
   links: {},
   metrics: [

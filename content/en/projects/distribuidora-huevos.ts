@@ -16,7 +16,7 @@ export const distribuidoraHuevos: Project = {
   coverAlt:
     "Cover of the Distribuidora Escobar system: route sales and accounts receivable",
   featured: true,
-  order: 4,
+  order: 5,
   status: "production",
   links: {},
   metrics: [

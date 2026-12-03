@@ -20,7 +20,7 @@ export const idInventory: Project = {
   coverAlt:
     "Portada del proyecto ID Inventory: operación sin conexión para control de inventario en obra",
   featured: true,
-  order: 1,
+  order: 2,
   status: "production",
   links: {},
   metrics: [

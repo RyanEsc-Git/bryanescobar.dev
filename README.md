@@ -4,7 +4,7 @@
 ![React](https://img.shields.io/badge/React-19-61DAFB?style=flat&logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat&logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=flat&logo=tailwindcss&logoColor=white)
-![Versión](https://img.shields.io/badge/versión-1.6.1-2563EB?style=flat)
+![Versión](https://img.shields.io/badge/versión-1.7.0-2563EB?style=flat)
 ![Idiomas](https://img.shields.io/badge/idiomas-ES%20·%20EN-2563EB?style=flat)
 ![Contenido](https://img.shields.io/badge/contenido-©%20Bryan%20Escobar-27272A?style=flat)
 
@@ -122,6 +122,7 @@ Luego abre <http://localhost:3000>.
 | `npm start` | Sirve el build |
 | `npm run lint` | ESLint |
 | `npm run cv` | Regenera el CV en PDF |
+| `npm run cover` | Genera la portada de marca de un proyecto |
 
 ---
 
@@ -244,6 +245,25 @@ npm run cv -- en    # solo uno
 
 Diseño pensado para leerse e imprimirse: una página, fondo blanco, texto seleccionable (lo leen los sistemas ATS de las empresas) y el mismo azul de acento del sitio.
 
+El generador cuenta las páginas del PDF y **avisa por consola si se desborda a una segunda**. Si sale ese aviso, hay que recortar viñetas en `scripts/cv-data.js`: el CV está pensado para una sola página.
+
+---
+
+## Portadas de proyecto
+
+Cada caso de estudio tiene una portada de marca de 1600 × 1000 en `public/projects/cover-<slug>.png`. Las nuevas se generan desde código:
+
+```bash
+npm run cover                 # todas las definidas
+npm run cover -- climatech    # solo una
+```
+
+La definición de cada portada —color de acento, título, subtítulo y stack— vive en `scripts/generate-cover.js`. El texto se dibuja como SVG y `sharp` lo rasteriza.
+
+Las portadas de `sgtt`, `taller-tony`, `distribuidora` e `id-inventory` se hicieron antes que el script y no están definidas ahí: sus PNG son los buenos.
+
+La **captura real del producto** (`shot-<slug>.png`) es otra cosa y no se genera: sale de `material/<slug>/`, con las reglas de `material/LEEME.md`.
+
 ---
 
 ## Sistema de diseño
@@ -359,6 +379,8 @@ El generador (Satori) exige que cada `div` con más de un hijo tenga `display: f
 
 | Versión | Fecha | Cambios |
 |---|---|---|
+| 1.7.0 | Diciembre 2026 | ClimaTech: caso de estudio completo en los dos idiomas, primer proyecto con enlace al sitio en vivo, y script para generar las portadas de marca |
+| 1.6.2 | Noviembre 2026 | ID Inventory entra en los dos CV como trabajo más reciente, y el generador avisa si el PDF se desborda a una segunda página |
 | 1.6.1 | Noviembre 2026 | Dominio propio en el CV y pasos para dejar el formulario enviando con un dominio verificado |
 | 1.6.0 | Noviembre 2026 | Certificaciones y reconocimientos: tres cursos de Cisco Networking Academy y el 2.º lugar del Rally Latinoamericano de Innovación, en el sitio y en los dos CV |
 | 1.5.0 | Octubre 2026 | Paisaje del Fuji redibujado con paleta de atardecer, cerezos y bosque; la ventana developer.ts se puede minimizar, ampliar y cerrar; cinta de capacidades en movimiento |

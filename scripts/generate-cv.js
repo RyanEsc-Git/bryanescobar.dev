@@ -43,12 +43,20 @@ function buildCv(cv) {
     },
   });
 
+  // El CV está pensado para una sola página. Si el contenido crece, pdfkit
+  // abre otra en silencio y el desborde no se nota hasta abrir el PDF, así
+  // que se cuentan las páginas para avisarlo en consola.
+  let paginas = 1;
+  doc.on("pageAdded", () => {
+    paginas += 1;
+  });
+
   const stream = fs.createWriteStream(out);
   doc.pipe(stream);
 
   /** Título de sección con línea inferior. */
   function sectionTitle(text) {
-    doc.moveDown(0.72);
+    doc.moveDown(0.52);
     const y = doc.y;
     doc
       .font("Helvetica-Bold")
@@ -61,7 +69,7 @@ function buildCv(cv) {
       .lineWidth(0.6)
       .strokeColor(RULE)
       .stroke();
-    doc.moveDown(0.5);
+    doc.moveDown(0.4);
   }
 
   /** Viñeta con sangría francesa. */
@@ -75,9 +83,9 @@ function buildCv(cv) {
       .text(text, MARGIN + 14, y, {
         width: CONTENT_W - 14,
         align: "left",
-        lineGap: 1.2,
+        lineGap: 0.9,
       });
-    doc.moveDown(0.12);
+    doc.moveDown(0.1);
   }
 
   // -------------------------------------------------------------- Encabezado
@@ -252,7 +260,14 @@ function buildCv(cv) {
   doc.end();
 
   return new Promise((resolve, reject) => {
-    stream.on("finish", () => resolve(out));
+    stream.on("finish", () => {
+      if (paginas > 1) {
+        console.warn(
+          `  Aviso: ${cv.archivo} ocupa ${paginas} páginas. Hay que recortar viñetas en scripts/cv-data.js.`,
+        );
+      }
+      resolve(out);
+    });
     stream.on("error", reject);
   });
 }

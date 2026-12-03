@@ -13,7 +13,7 @@ export const idInventory: Project = {
   coverAlt:
     "ID Inventory project cover: offline operation for site inventory control",
   featured: true,
-  order: 1,
+  order: 2,
   status: "production",
   links: {},
   metrics: [

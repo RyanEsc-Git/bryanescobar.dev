@@ -16,7 +16,7 @@ export const tallerTonyLanding: Project = {
   coverAlt:
     "Portada de la landing page de Taller Tony con el hero a pantalla completa y el nombre del taller sobre una fila de vehículos",
   featured: true,
-  order: 2,
+  order: 3,
   status: "finished",
   links: {},
   metrics: [

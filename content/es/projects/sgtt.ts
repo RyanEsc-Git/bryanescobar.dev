@@ -16,7 +16,7 @@ export const sgtt: Project = {
   coverAlt:
     "Captura del panel principal del sistema de gestión de taller mostrando órdenes de trabajo e inventario",
   featured: true,
-  order: 3,
+  order: 4,
   status: "production",
   links: {},
   metrics: [

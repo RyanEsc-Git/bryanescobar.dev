@@ -1,13 +1,14 @@
 {
   "name": "bryanescobar.dev",
-  "version": "1.6.1",
+  "version": "1.7.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "cv": "node scripts/generate-cv.js"
+    "cv": "node scripts/generate-cv.js",
+    "cover": "node scripts/generate-cover.js"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
