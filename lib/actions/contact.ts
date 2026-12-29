@@ -73,29 +73,30 @@ export async function sendContactMessage(
     return descartar(form, "el campo trampa llegó relleno");
   }
 
-  // Filtro de tiempo. La marca la pone el cliente al abrir la página (ver
-  // contact-form.tsx) porque /contacto se prerenderiza en el build: un sello
-  // puesto por el servidor vendría con la fecha de compilación, no con la de
-  // la visita. Dos limitaciones que eso trae:
-  //   1. Mezcla el reloj del visitante con el del servidor. Por eso solo se
-  //      descarta dentro de una ventana sensata; un reloj desfasado da un
-  //      resultado negativo o absurdo y se deja pasar.
-  //   2. Un bot que ejecute JavaScript puede mentir en el campo o esperar los
-  //      tres segundos. Corta a los que envían al instante, no a todos.
-  // Si el campo no llega (JavaScript desactivado) se deja pasar: es preferible
-  // que entre un mensaje de más a perder el de una persona real.
-  const abiertoEn = formData.get("abiertoEn");
-  const transcurrido =
-    typeof abiertoEn === "string" && abiertoEn !== ""
-      ? Date.now() - Number(abiertoEn)
-      : null;
+  // Filtro de tiempo. El campo ya trae una duración en milisegundos medida
+  // entera por el navegador (ver contact-form.tsx). Aquí NO se resta nada
+  // contra el reloj del servidor: hacerlo mezclaría dos relojes y el filtro
+  // dejaría de funcionar para cualquiera cuyo reloj vaya desfasado, que es
+  // medio mundo. Este código solo compara el número con el umbral.
+  //
+  // Se deja pasar todo lo que no sea una duración creíble —campo ausente
+  // (JavaScript desactivado), texto, negativo— porque el precio de equivocarse
+  // es asimétrico: que entre un mensaje de más es un correo molesto, perder el
+  // de una persona real es perder un cliente que cree que ya escribió.
+  //
+  // Limitación que sigue en pie: un bot que ejecute JavaScript puede mentir en
+  // este campo o simplemente esperar los tres segundos. Corta a los que envían
+  // al instante, no a todos; para eso está también el campo trampa.
+  const enviadoEn = formData.get("duracion");
+  const duracion =
+    typeof enviadoEn === "string" && enviadoEn !== "" ? Number(enviadoEn) : null;
   if (
-    transcurrido !== null &&
-    Number.isFinite(transcurrido) &&
-    transcurrido >= 0 &&
-    transcurrido < ESPERA_MINIMA_MS
+    duracion !== null &&
+    Number.isFinite(duracion) &&
+    duracion >= 0 &&
+    duracion < ESPERA_MINIMA_MS
   ) {
-    return descartar(form, `se envió en ${transcurrido} ms`);
+    return descartar(form, `se envió en ${duracion} ms`);
   }
 
   const parsed = schemaFor(form.validation).safeParse({

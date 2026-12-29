@@ -4,7 +4,7 @@
 ![React](https://img.shields.io/badge/React-19-61DAFB?style=flat&logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat&logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=flat&logo=tailwindcss&logoColor=white)
-![Versión](https://img.shields.io/badge/versión-1.7.3-2563EB?style=flat)
+![Versión](https://img.shields.io/badge/versión-1.7.4-2563EB?style=flat)
 ![Idiomas](https://img.shields.io/badge/idiomas-ES%20·%20EN-2563EB?style=flat)
 ![Contenido](https://img.shields.io/badge/contenido-©%20Bryan%20Escobar-27272A?style=flat)
 
@@ -172,7 +172,7 @@ verdad: no hay casillas que marcar ni acertijos que resolver.
 | Filtro | Qué hace |
 | --- | --- |
 | Campo trampa | Un input `referencia` que existe en el HTML pero vive fuera de la pantalla, fuera del tabulador y fuera de los lectores de pantalla. Una persona no lo ve; un bot que lee el HTML lo rellena. El nombre evita a propósito cualquier dato de perfil del navegador (empresa, dirección, teléfono): Chrome rellenaría esos aunque estén ocultos |
-| Filtro de tiempo | Descarta lo que llega en menos de 3 segundos desde que se abrió la página. Nadie escribe nombre, correo, asunto y mensaje tan rápido |
+| Filtro de tiempo | Descarta lo que llega en menos de 3 segundos desde que se abrió la página. Nadie escribe nombre, correo, asunto y mensaje tan rápido. El navegador mide la duración y manda ese número ya hecho: si mandara la hora de apertura, el servidor tendría que restarla contra su propio reloj y el filtro fallaría con cualquiera cuyo reloj vaya desfasado |
 
 Cuando uno de los dos salta, el formulario responde **exactamente lo mismo que
 en un envío bueno** y no manda el correo. Es deliberado: si el bot viera un
@@ -400,6 +400,7 @@ El generador (Satori) exige que cada `div` con más de un hijo tenga `display: f
 
 | Versión | Fecha | Cambios |
 |---|---|---|
+| 1.7.4 | Diciembre 2026 | El filtro de tiempo del formulario vuelve a servir: el navegador manda la duración ya medida, en vez de una hora que el servidor restaba contra su propio reloj |
 | 1.7.3 | Diciembre 2026 | El formulario de contacto frena bots con un campo trampa y un filtro de tiempo, sin pedirle ni un clic más a quien escribe de verdad |
 | 1.7.2 | Diciembre 2026 | ClimaTech deja de mostrarse con la portada de marca: el caso de estudio ya enseña la landing real que está en producción |
 | 1.7.1 | Diciembre 2026 | ClimaTech sustituye a Distribuidora en los dos CV: es trabajo de cliente y en producción, y el CV sigue siendo de una página |

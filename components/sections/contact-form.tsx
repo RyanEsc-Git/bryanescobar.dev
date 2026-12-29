@@ -42,35 +42,49 @@ export function ContactForm({
     initialContactState,
   );
 
-  const abiertoEn = useRef<HTMLInputElement>(null);
+  const montadoEn = useRef<number | null>(null);
+  const duracion = useRef<HTMLInputElement>(null);
 
-  // La marca de tiempo se escribe desde el navegador y no en el HTML porque
-  // esta página se prerenderiza en el build: un valor puesto en el servidor
-  // llegaría con la fecha de compilación, no con la de la visita.
+  // Lo que viaja al servidor es una DURACIÓN en milisegundos, no una marca de
+  // tiempo. No es un detalle de estilo: mandar una marca obliga al servidor a
+  // restarla contra su propio reloj, y ahí se mezclan dos relojes distintos.
+  // Así estaba antes y en producción no filtraba nada: el navegador iba unos
+  // cinco segundos adelantado respecto al servidor de Vercel, la resta daba
+  // negativo y los envíos instantáneos pasaban. Los relojes de la gente
+  // derivan; no es un caso raro, es lo normal. Y no se ve en desarrollo,
+  // porque ahí cliente y servidor son la misma máquina.
   //
-  // Se pone una sola vez, al abrir, y a propósito no se renueva: React vacía
-  // los campos del formulario después de cada envío, así que a partir del
-  // segundo intento el campo viaja vacío y el servidor deja pasar el mensaje.
-  // Es el lado seguro del error. Renovarla castigaría a quien corrige un campo
-  // y vuelve a enviar rápido, y ahí se perdería el mensaje de una persona real;
-  // el envío que importa filtrar es el primero de cada carga, que es como
-  // llegan los bots.
+  // Midiendo los dos extremos con el mismo reloj —el del navegador— el desfase
+  // se cancela y el servidor solo tiene que mirar si el número es menor que su
+  // umbral. Si alguien vuelve a cambiar esto por una marca de tiempo, el filtro
+  // se rompe otra vez y en silencio.
   useEffect(() => {
-    if (abiertoEn.current) {
-      abiertoEn.current.value = String(Date.now());
-    }
+    montadoEn.current = Date.now();
   }, []);
+
+  // Se escribe al enviar, no al montar: al montar solo se conoce el principio.
+  // Se mide desde que se abrió la página y no desde el último intento, así el
+  // número solo crece: quien corrige un campo y reenvía rápido nunca cae en el
+  // filtro. Si el efecto aún no corrió, el campo va vacío y el servidor deja
+  // pasar el mensaje.
+  const alEnviar = () => {
+    if (duracion.current) {
+      duracion.current.value =
+        montadoEn.current === null ? "" : String(Date.now() - montadoEn.current);
+    }
+  };
 
   return (
     <form
       action={formAction}
+      onSubmit={alEnviar}
       className="relative flex flex-col gap-5"
       noValidate
     >
       {/* La acción corre en el servidor y no ve la URL: el idioma viaja en el
           formulario para que los errores vuelvan traducidos. */}
       <input type="hidden" name="locale" value={locale} />
-      <input ref={abiertoEn} type="hidden" name="abiertoEn" defaultValue="" />
+      <input ref={duracion} type="hidden" name="duracion" defaultValue="" />
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
