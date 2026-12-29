@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tres direcciones para bryanescobar.dev</title>
+
+<!--
+  Tres conceptos distintos, no tres paletas del mismo. Cada panel es un trozo
+  real de página —portada y un pedazo de contenido— con su propia tipografía,
+  su propio color y su propia idea de qué es un portafolio.
+
+  Todo el contenido es verdadero: sale de los casos de estudio del sitio.
+  Ninguna cifra está inventada.
+
+  Los estilos de cada dirección viven dentro de .dir-a / .dir-b / .dir-c y no
+  se tocan entre sí.
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ================================================================== *
+ * Armazón de la comparación (no es diseño, es el marco)
+ * ================================================================== */
+*,*::before,*::after{ box-sizing:border-box; }
+body{ margin:0; background:#15161A; color:#E8E8EA;
+      font-family:"IBM Plex Sans",system-ui,sans-serif; }
+img{ display:block; max-width:100%; }
+a{ color:inherit; }
+:focus-visible{ outline:3px solid #7DD3FC; outline-offset:2px; }
+
+.marco{ max-width:120rem; margin-inline:auto; padding:0 clamp(0.75rem,2vw,1.5rem) 4rem; }
+
+.intro{ padding:clamp(1.5rem,4vw,3rem) 0 1.5rem; max-width:52rem; }
+.intro h1{ font-family:"Space Grotesk",sans-serif; font-weight:700;
+           font-size:clamp(1.5rem,1rem + 2.4vw,2.4rem); line-height:1.05;
+           letter-spacing:-0.03em; margin:0 0 0.6rem; }
+.intro p{ margin:0; color:#9FA3AD; line-height:1.6; max-width:46em; }
+
+.saltos{ position:sticky; top:0; z-index:50; display:flex; gap:0.5rem;
+         padding:0.6rem 0; background:#15161A; border-bottom:1px solid #2A2C33; }
+.saltos a{ text-decoration:none; font-family:"Space Grotesk",sans-serif;
+           font-weight:600; font-size:0.84rem; padding:0.4rem 0.8rem;
+           border:1px solid #33363F; border-radius:999px; color:#C9CCD4; }
+.saltos a:hover{ background:#23252C; color:#fff; }
+
+.ficha{ margin-top:clamp(2rem,5vw,3.5rem); }
+.ficha__rotulo{ display:flex; align-items:baseline; gap:0.75rem;
+                flex-wrap:wrap; margin-bottom:0.65rem; }
+.ficha__letra{ font-family:"Space Grotesk",sans-serif; font-weight:700;
+               font-size:1.35rem; letter-spacing:-0.02em; }
+.ficha__nombre{ font-family:"Space Grotesk",sans-serif; font-weight:500;
+                font-size:1.05rem; color:#C9CCD4; }
+.ficha__idea{ color:#9FA3AD; font-size:0.95rem; line-height:1.55;
+              max-width:60em; margin:0 0 0.9rem; }
+.ficha__idea b{ color:#E8E8EA; font-weight:600; }
+
+/* La ventana donde vive cada propuesta */
+.ventana{ border:1px solid #33363F; border-radius:12px; overflow:hidden; }
+
+/* ================================================================== *
+ * A · Consola de sistemas
+ * La idea: no sos alguien con proyectos, sos alguien que tiene cosas
+ * corriendo. La página se presenta como el tablero de esas cosas.
+ * ================================================================== */
+.dir-a{
+  --fondo:#0A1417; --panel:#0F1D21; --panel2:#132529;
+  --raya:#1E3338; --texto:#D8E6E6; --suave:#7C9699;
+  --verde:#46BE86; --ambar:#DCA33F; --cielo:#5FA3DC;
+  background:var(--fondo); color:var(--texto);
+  font-family:"IBM Plex Mono",monospace;
+  font-size:0.9rem; line-height:1.55;
+  padding:0 0 1.5rem;
+}
+.dir-a .tira{
+  display:flex; justify-content:space-between; align-items:center; gap:1rem;
+  flex-wrap:wrap;
+  padding:0.6rem clamp(1rem,2.5vw,1.6rem);
+  border-bottom:1px solid var(--raya); background:var(--panel);
+  font-size:0.76rem; color:var(--suave);
+}
+.dir-a .tira b{ color:var(--texto); font-weight:600; }
+.dir-a .vivo{ color:var(--verde); }
+.dir-a .punto{ display:inline-block; width:7px; height:7px; border-radius:50%;
+               background:currentColor; margin-right:0.4rem; vertical-align:middle; }
+
+.dir-a .cabeza{ padding:clamp(1.6rem,4vw,2.8rem) clamp(1rem,2.5vw,1.6rem) 1.4rem; }
+.dir-a .cabeza h2{
+  font-weight:600; font-size:clamp(1.35rem,0.9rem + 2vw,2.2rem);
+  line-height:1.2; letter-spacing:-0.02em; margin:0 0 0.7rem; max-width:24em;
+}
+.dir-a .cabeza h2 u{ text-decoration:none; color:var(--verde); }
+.dir-a .cabeza p{ font-family:"IBM Plex Sans",sans-serif; color:var(--suave);
+                  margin:0; max-width:44em; line-height:1.6; }
+
+.dir-a .rejilla{
+  display:grid; gap:1px; background:var(--raya);
+  border-top:1px solid var(--raya); border-bottom:1px solid var(--raya);
+  grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));
+}
+.dir-a .sistema{ background:var(--panel); padding:1rem clamp(1rem,2.5vw,1.3rem) 1.1rem; }
+.dir-a .sistema:hover{ background:var(--panel2); }
+.dir-a .sistema__alto{ display:flex; justify-content:space-between;
+                       align-items:center; gap:0.5rem; margin-bottom:0.55rem; }
+.dir-a .sistema__nombre{ font-weight:600; font-size:1rem; letter-spacing:-0.01em; }
+.dir-a .sistema__estado{ font-size:0.68rem; letter-spacing:0.02em; }
+.dir-a .sistema__que{ font-family:"IBM Plex Sans",sans-serif; color:var(--suave);
+                      font-size:0.86rem; margin:0 0 0.8rem; line-height:1.5; }
+.dir-a .campos{ display:grid; grid-template-columns:repeat(3,1fr); gap:0.5rem;
+                border-top:1px solid var(--raya); padding-top:0.6rem; }
+.dir-a .campos div{ font-size:0.68rem; color:var(--suave); }
+.dir-a .campos b{ display:block; font-size:1.05rem; color:var(--texto);
+                  font-weight:600; letter-spacing:-0.01em; }
+.dir-a .pie{ padding:1rem clamp(1rem,2.5vw,1.6rem) 0; font-size:0.76rem; color:var(--suave); }
+
+/* ================================================================== *
+ * B · Antes y después
+ * La idea: cada sistema reemplazó algo. La página entera es esa
+ * comparación, y el color es el argumento: el antes está desaturado.
+ * ================================================================== */
+.dir-b{
+  --papel:#FFFFFF; --hueso:#F1F3F2; --tinta:#0E1A16;
+  --verde:#0C6B48; --verde-claro:#E4F1EA; --gris:#5E6561;  /* 5,37:1 sobre el hueso */
+  background:var(--papel); color:var(--tinta);
+  font-family:"Bricolage Grotesque","Space Grotesk",sans-serif;
+  line-height:1.5;
+}
+.dir-b .cima{ padding:clamp(1.8rem,4.5vw,3.2rem) clamp(1rem,3vw,2.2rem) 1.6rem;
+              border-bottom:1px solid #E2E5E4; }
+.dir-b .cima h2{
+  font-variation-settings:"wdth" 88,"opsz" 72;
+  font-weight:750; letter-spacing:-0.035em;
+  font-size:clamp(1.9rem,1.1rem + 4vw,4.2rem); line-height:0.96;
+  margin:0 0 0.8rem; max-width:16em;
+}
+.dir-b .cima h2 i{ font-style:normal; color:var(--gris); }
+.dir-b .cima p{ margin:0; color:#55605B; max-width:40em; font-size:1.02rem; }
+
+.dir-b .par{
+  display:grid; grid-template-columns:1fr 1fr;
+  border-bottom:1px solid #E2E5E4;
+}
+.dir-b .lado{ padding:clamp(1.1rem,2.6vw,1.8rem) clamp(1rem,3vw,2.2rem) 1.4rem; }
+.dir-b .lado--antes{ background:var(--hueso); color:var(--gris); }
+.dir-b .lado--antes .marca{ color:#4A514D; }
+.dir-b .lado--despues{ border-left:1px solid #E2E5E4; }
+.dir-b .lado--despues .marca{ color:var(--verde); }
+
+.dir-b .marca{ font-size:0.76rem; font-weight:650; letter-spacing:0.01em;
+               font-variation-settings:"wdth" 80; margin-bottom:0.35rem; }
+.dir-b .lado h3{
+  font-variation-settings:"wdth" 92,"opsz" 32;
+  font-weight:700; letter-spacing:-0.025em;
+  font-size:clamp(1.15rem,0.95rem + 1.1vw,1.7rem); line-height:1.1;
+  margin:0 0 0.5rem; max-width:14em;
+}
+.dir-b .lado p{ margin:0; font-size:0.95rem; max-width:32em; line-height:1.55; }
+.dir-b .lado--despues p{ color:#404B46; }
+.dir-b .insignia{
+  display:inline-block; margin-top:0.8rem;
+  background:var(--verde-claro); color:var(--verde);
+  font-size:0.76rem; font-weight:650; font-variation-settings:"wdth" 82;
+  padding:0.25rem 0.6rem; border-radius:4px;
+}
+.dir-b .lado--antes .insignia{ background:#E6E8E7; color:#5E6561; }
+
+/* ================================================================== *
+ * C · Mundo pixelado
+ * La idea: el 8-bit deja de ser un fondo bonito y pasa a ser la
+ * interfaz. Cada proyecto es una ficha con sus estadísticas reales.
+ * ================================================================== */
+.dir-c{
+  --noche:#141533; --noche2:#1E1F46; --noche3:#232553;
+  --borde:#3C3F7A; --texto:#E7E6FB; --suave:#A3A1D4;
+  --oro:#F2CE63; --verde:#6BCB77; --coral:#E8705F; --cielo:#5FB0F0;
+  background:
+    radial-gradient(circle at 18% -10%, #2A2B63 0%, transparent 55%),
+    radial-gradient(circle at 85% 0%, #1D3A5C 0%, transparent 45%),
+    #141533;
+  color:var(--texto);
+  font-family:"Space Grotesk",sans-serif; line-height:1.55;
+  /* La trama es la cuadrícula del píxel, no una decoración suelta. */
+  background-blend-mode:normal;
+}
+.dir-c .hud{
+  display:flex; justify-content:space-between; align-items:center; gap:1rem;
+  flex-wrap:wrap;
+  padding:0.7rem clamp(1rem,2.5vw,1.6rem);
+  border-bottom:2px solid var(--borde);
+  font-family:"Silkscreen",monospace; font-size:0.62rem; letter-spacing:0.02em;
+  color:var(--suave);
+}
+.dir-c .hud b{ color:var(--oro); font-weight:400; }
+
+.dir-c .portada{
+  display:grid; grid-template-columns:minmax(0,1fr) 13rem;
+  gap:clamp(1rem,3vw,2rem); align-items:center;
+  padding:clamp(1.6rem,4vw,3rem) clamp(1rem,2.5vw,1.6rem);
+}
+.dir-c .portada h2{
+  font-weight:700; letter-spacing:-0.03em;
+  font-size:clamp(1.6rem,1rem + 2.8vw,3rem); line-height:1.05;
+  margin:0 0 0.7rem; max-width:15em;
+}
+.dir-c .portada h2 span{ color:var(--oro); }
+.dir-c .portada p{ margin:0 0 1rem; color:var(--suave); max-width:38em; }
+.dir-c .nombreplaca{
+  font-family:"Silkscreen",monospace; font-size:0.66rem; color:var(--verde);
+  margin-bottom:0.7rem; letter-spacing:0.04em;
+}
+.dir-c .sprite{
+  border:3px solid var(--borde); background:#1B1C42;
+  padding:0.5rem; box-shadow:6px 6px 0 rgba(0,0,0,0.35);
+}
+.dir-c .sprite img{ width:100%; }
+.dir-c .sprite figcaption{
+  font-family:"Silkscreen",monospace; font-size:0.56rem; color:var(--suave);
+  text-align:center; padding-top:0.45rem; line-height:1.5;
+}
+
+.dir-c .fichas{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));
+  gap:clamp(0.75rem,2vw,1.1rem);
+  padding:0 clamp(1rem,2.5vw,1.6rem) clamp(1.6rem,4vw,2.4rem);
+}
+.dir-c .ficha-j{
+  border:3px solid var(--borde); background:#1B1C42;
+  box-shadow:5px 5px 0 rgba(0,0,0,0.3);
+  padding:0.9rem 1rem 1rem;
+}
+.dir-c .ficha-j h3{
+  font-family:"Silkscreen",monospace; font-weight:700;
+  font-size:0.84rem; line-height:1.4; margin:0 0 0.15rem; letter-spacing:0.01em;
+}
+.dir-c .ficha-j .clase{
+  font-family:"Silkscreen",monospace; font-size:0.56rem;
+  color:var(--cielo); margin-bottom:0.7rem; letter-spacing:0.03em;
+}
+.dir-c .ficha-j p{ margin:0 0 0.9rem; font-size:0.88rem; color:var(--suave); }
+
+/* Las barras muestran datos reales del proyecto, no relleno. */
+.dir-c .stat{ display:grid; grid-template-columns:4.6rem 1fr auto;
+              gap:0.5rem; align-items:center; margin-bottom:0.35rem; }
+.dir-c .stat span{ font-family:"Silkscreen",monospace; font-size:0.54rem; color:var(--suave); }
+.dir-c .stat b{ font-family:"Silkscreen",monospace; font-size:0.56rem; color:var(--texto); font-weight:400; }
+.dir-c .barra{ height:9px; background:#10112E; border:2px solid #343675; display:flex; }
+.dir-c .barra i{ display:block; height:100%; }
+.dir-c .barra i.oro{ background:var(--oro); }
+.dir-c .barra i.verde{ background:var(--verde); }
+.dir-c .barra i.coral{ background:var(--coral); }
+
+/* ================================================================== *
+ * Angosto
+ * ================================================================== */
+@media (max-width:52rem){
+  .dir-b .par{ grid-template-columns:1fr; }
+  .dir-b .lado--despues{ border-left:0; border-top:1px solid #E2E5E4; }
+  .dir-c .portada{ grid-template-columns:1fr; }
+  .dir-c .sprite{ max-width:12rem; }
+  .dir-a .campos{ grid-template-columns:repeat(3,1fr); }
+}
+</style>
+</head>
+
+<body>
+<div class="marco">
+
+  <div class="intro">
+    <h1>Tres direcciones, no tres paletas</h1>
+    <p>
+      Cada panel es un trozo real de página con su propia tipografía, su propio
+      color y, sobre todo, su propia idea de qué es un portafolio. El contenido
+      es verdadero en las tres: sale de tus casos de estudio y ninguna cifra
+      está inventada. Elegí una y esa la construyo entera.
+    </p>
+  </div>
+
+  <nav class="saltos">
+    <a href="#a">A · Consola</a>
+    <a href="#b">B · Antes y después</a>
+    <a href="#c">C · Mundo pixelado</a>
+  </nav>
+
+  <!-- ============================================================== -->
+  <section class="ficha" id="a">
+    <div class="ficha__rotulo">
+      <span class="ficha__letra">A</span>
+      <span class="ficha__nombre">Consola de sistemas</span>
+    </div>
+    <p class="ficha__idea">
+      No tenés proyectos: tenés cosas corriendo. La página se presenta como el
+      tablero de esas cosas, con su estado y sus números.
+      <b>Te posiciona como alguien que opera, no como alguien que entrega y se va</b> —
+      que es la diferencia entre un estudiante con repositorios y alguien a quien
+      se le confía producción. Es oscura, como la tuya, pero densa en lugar de
+      espaciada.
+    </p>
+
+    <div class="ventana dir-a">
+      <div class="tira">
+        <span><b>bryanescobar.dev</b> · El Salvador</span>
+        <span class="vivo"><i class="punto"></i>4 de 5 sistemas en producción</span>
+      </div>
+
+      <div class="cabeza">
+        <h2>Construyo sistemas para negocios reales y después <u>los mantengo andando</u>.</h2>
+        <p>
+          Análisis del proceso, base de datos, desarrollo, despliegue y
+          mantenimiento. Cuatro de los cinco siguen en uso diario.
+        </p>
+      </div>
+
+      <div class="rejilla">
+        <article class="sistema">
+          <div class="sistema__alto">
+            <span class="sistema__nombre">climatech</span>
+            <span class="sistema__estado vivo"><i class="punto"></i>producción</span>
+          </div>
+          <p class="sistema__que">Landing pública y panel de operación para una empresa de climatización.</p>
+          <div class="campos">
+            <div>apps<b>2</b></div>
+            <div>módulos<b>7</b></div>
+            <div>infra/mes<b>$0</b></div>
+          </div>
+        </article>
+
+        <article class="sistema">
+          <div class="sistema__alto">
+            <span class="sistema__nombre">id-inventory</span>
+            <span class="sistema__estado vivo"><i class="punto"></i>producción</span>
+          </div>
+          <p class="sistema__que">Inventario de obra que sigue funcionando donde no hay señal.</p>
+          <div class="campos">
+            <div>tablas<b>27</b></div>
+            <div>políticas<b>40</b></div>
+            <div>defectos<b>6</b></div>
+          </div>
+        </article>
+
+        <article class="sistema">
+          <div class="sistema__alto">
+            <span class="sistema__nombre">sgtt</span>
+            <span class="sistema__estado vivo"><i class="punto"></i>producción</span>
+          </div>
+          <p class="sistema__que">Órdenes, inventario y cuentas por cobrar de un taller mecánico.</p>
+          <div class="campos">
+            <div>módulos<b>8+</b></div>
+            <div>servidor<b>VPS</b></div>
+            <div>respaldo<b>diario</b></div>
+          </div>
+        </article>
+
+        <article class="sistema">
+          <div class="sistema__alto">
+            <span class="sistema__nombre">taller-tony-landing</span>
+            <span class="sistema__estado" style="color:var(--ambar)"><i class="punto"></i>entregado</span>
+          </div>
+          <p class="sistema__que">Animación de scroll pintada cuadro a cuadro sobre canvas.</p>
+          <div class="campos">
+            <div>fotogramas<b>240</b></div>
+            <div>deps<b>1</b></div>
+            <div>framework<b>Astro</b></div>
+          </div>
+        </article>
+      </div>
+
+      <p class="pie">Cada ficha abre el caso completo: el problema, las decisiones y lo que se descartó.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================== -->
+  <section class="ficha" id="b">
+    <div class="ficha__rotulo">
+      <span class="ficha__letra">B</span>
+      <span class="ficha__nombre">Antes y después</span>
+    </div>
+    <p class="ficha__idea">
+      Todos tus clientes tenían algo antes que a vos, y en los cinco casos ese
+      algo era WhatsApp, papel o memoria. La página entera es esa comparación.
+      <b>El color es el argumento</b>: el «antes» está desaturado y el «después»
+      tiene color, así que el salto se ve antes de leerse. Es la dirección que
+      entiende alguien que no sabe de programación — un dueño de negocio, por
+      ejemplo.
+    </p>
+
+    <div class="ventana dir-b">
+      <div class="cima">
+        <h2>Antes era un cuaderno. <i>O WhatsApp. O la memoria de alguien.</i></h2>
+        <p>
+          Cinco negocios salvadoreños que llevaban su operación a mano. Esto es
+          lo que había antes y lo que hay ahora.
+        </p>
+      </div>
+
+      <div class="par">
+        <div class="lado lado--antes">
+          <div class="marca">Antes</div>
+          <h3>La planilla se calculaba el viernes repasando conversaciones</h3>
+          <p>
+            Las citas se acordaban por mensaje, los cobros se recordaban de
+            memoria y nadie sabía con certeza cuánto se le debía a cada técnico.
+          </p>
+          <span class="insignia">ClimaTech · WhatsApp</span>
+        </div>
+        <div class="lado lado--despues">
+          <div class="marca">Después</div>
+          <h3>Siete módulos y cuatro personas usándolos a diario</h3>
+          <p>
+            Citas, clientes, cotizaciones, cobros, gastos, inventario y planilla.
+            Más una landing pública que trae solicitudes directo al panel, sin
+            servidor propio que mantener.
+          </p>
+          <span class="insignia">Astro · React · Firestore</span>
+        </div>
+      </div>
+
+      <div class="par">
+        <div class="lado lado--antes">
+          <div class="marca">Antes</div>
+          <h3>En la obra no hay señal, así que no había sistema</h3>
+          <p>
+            Las bodegas quedaban fuera de cobertura y el inventario se anotaba
+            aparte, para digitarlo después. Con lo que eso trae: datos repetidos
+            y datos perdidos.
+          </p>
+          <span class="insignia">ID Inventory · papel</span>
+        </div>
+        <div class="lado lado--despues">
+          <div class="marca">Después</div>
+          <h3>Sigue funcionando sin conexión y se sincroniza solo</h3>
+          <p>
+            Una cola en IndexedDB con reintentos escalonados e idempotencia
+            garantizada: nada se duplica al volver la señal. Y seis defectos
+            que ya estaban ahí, corregidos y verificados en producción.
+          </p>
+          <span class="insignia">PWA · Supabase · IndexedDB</span>
+        </div>
+      </div>
+
+      <div class="par">
+        <div class="lado lado--antes">
+          <div class="marca">Antes</div>
+          <h3>Un registro mal hecho se borraba y ya</h3>
+          <p>
+            Con él se iba la trazabilidad contable, y nadie podía reconstruir
+            qué había pasado ni quién lo había hecho.
+          </p>
+          <span class="insignia">SGTT · libreta del taller</span>
+        </div>
+        <div class="lado lado--despues">
+          <div class="marca">Después</div>
+          <h3>No existe el botón de borrar</h3>
+          <p>
+            Se anula con auditoría —quién, cuándo y por qué— y el historial queda
+            intacto. Corriendo en un VPS propio con respaldos automáticos cada
+            noche.
+          </p>
+          <span class="insignia">React · Node · SQLite · nginx</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================== -->
+  <section class="ficha" id="c">
+    <div class="ficha__rotulo">
+      <span class="ficha__letra">C</span>
+      <span class="ficha__nombre">Mundo pixelado</span>
+    </div>
+    <p class="ficha__idea">
+      El 8-bit que ya tenés deja de ser un fondo bonito y pasa a ser la interfaz:
+      barra de estado, fichas de personaje, estadísticas. <b>Las barras muestran
+      datos reales</b>, no relleno. Es la más memorable y la más arriesgada: a
+      algunos reclutadores les va a encantar y otros la van a leer como poco
+      seria. Vos sabés mejor que yo a cuáles le estás escribiendo.
+    </p>
+
+    <div class="ventana dir-c">
+      <div class="hud">
+        <span>BRYAN ESCOBAR &nbsp;·&nbsp; EL SALVADOR</span>
+        <span>SISTEMAS EN PRODUCCION <b>4</b> &nbsp;·&nbsp; DESDE <b>2024</b></span>
+      </div>
+
+      <div class="portada">
+        <div>
+          <div class="nombreplaca">DESARROLLADOR FULL STACK · NIVEL 5.º AÑO</div>
+          <h2>Convierto libretas y chats de WhatsApp en <span>sistemas que se usan todos los días</span>.</h2>
+          <p>
+            Cinco negocios salvadoreños, cuatro sistemas corriendo ahora mismo.
+            Del análisis del proceso al servidor que lo mantiene vivo.
+          </p>
+        </div>
+        <figure class="sprite">
+          <img src="recursos/retrato.png" alt="Retrato ilustrado de Bryan Escobar">
+          <figcaption>BRYAN<br>ESCOBAR</figcaption>
+        </figure>
+      </div>
+
+      <div class="fichas">
+        <article class="ficha-j">
+          <h3>CLIMATECH</h3>
+          <div class="clase">LANDING + PANEL &nbsp;·&nbsp; 2026</div>
+          <p>Climatización y cámaras en La Unión. Dos aplicaciones, cero servidor propio.</p>
+          <div class="stat"><span>MODULOS</span><div class="barra"><i class="oro" style="width:100%"></i></div><b>7</b></div>
+          <div class="stat"><span>USUARIOS</span><div class="barra"><i class="verde" style="width:57%"></i></div><b>4</b></div>
+          <div class="stat"><span>INFRA/MES</span><div class="barra"><i class="coral" style="width:0%"></i></div><b>$0</b></div>
+        </article>
+
+        <article class="ficha-j">
+          <h3>ID INVENTORY</h3>
+          <div class="clase">PWA SIN CONEXION &nbsp;·&nbsp; 2026</div>
+          <p>Inventario de obra que aguanta donde no llega la señal.</p>
+          <div class="stat"><span>TABLAS</span><div class="barra"><i class="oro" style="width:100%"></i></div><b>27</b></div>
+          <div class="stat"><span>POLITICAS</span><div class="barra"><i class="verde" style="width:100%"></i></div><b>40</b></div>
+          <div class="stat"><span>ARREGLOS</span><div class="barra"><i class="coral" style="width:43%"></i></div><b>6</b></div>
+        </article>
+
+        <article class="ficha-j">
+          <h3>SGTT</h3>
+          <div class="clase">SISTEMA DE TALLER &nbsp;·&nbsp; 2026</div>
+          <p>Órdenes, inventario y cuentas por cobrar, en un VPS propio.</p>
+          <div class="stat"><span>MODULOS</span><div class="barra"><i class="oro" style="width:100%"></i></div><b>8+</b></div>
+          <div class="stat"><span>RESPALDO</span><div class="barra"><i class="verde" style="width:100%"></i></div><b>DIARIO</b></div>
+          <div class="stat"><span>BORRADOS</span><div class="barra"><i class="coral" style="width:0%"></i></div><b>0</b></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

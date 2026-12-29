@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect, useRef } from "react";
 import { useFormStatus } from "react-dom";
 import { AlertCircle, CheckCircle2, Send } from "lucide-react";
 import { sendContactMessage } from "@/lib/actions/contact";
@@ -42,11 +42,35 @@ export function ContactForm({
     initialContactState,
   );
 
+  const abiertoEn = useRef<HTMLInputElement>(null);
+
+  // La marca de tiempo se escribe desde el navegador y no en el HTML porque
+  // esta página se prerenderiza en el build: un valor puesto en el servidor
+  // llegaría con la fecha de compilación, no con la de la visita.
+  //
+  // Se pone una sola vez, al abrir, y a propósito no se renueva: React vacía
+  // los campos del formulario después de cada envío, así que a partir del
+  // segundo intento el campo viaja vacío y el servidor deja pasar el mensaje.
+  // Es el lado seguro del error. Renovarla castigaría a quien corrige un campo
+  // y vuelve a enviar rápido, y ahí se perdería el mensaje de una persona real;
+  // el envío que importa filtrar es el primero de cada carga, que es como
+  // llegan los bots.
+  useEffect(() => {
+    if (abiertoEn.current) {
+      abiertoEn.current.value = String(Date.now());
+    }
+  }, []);
+
   return (
-    <form action={formAction} className="flex flex-col gap-5" noValidate>
+    <form
+      action={formAction}
+      className="relative flex flex-col gap-5"
+      noValidate
+    >
       {/* La acción corre en el servidor y no ve la URL: el idioma viaja en el
           formulario para que los errores vuelvan traducidos. */}
       <input type="hidden" name="locale" value={locale} />
+      <input ref={abiertoEn} type="hidden" name="abiertoEn" defaultValue="" />
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
@@ -140,10 +164,34 @@ export function ContactForm({
         ) : null}
       </div>
 
-      {/* Honeypot: invisible para personas, tentador para bots. */}
-      <div className="hidden" aria-hidden>
-        <label htmlFor="website">{labels.honeypot}</label>
-        <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+      {/* Campo trampa. Se saca de la vista con posición absoluta en lugar de
+          type="hidden" o display:none, que los bots ya reconocen y saltan: así
+          parece un campo normal al que lee el HTML. aria-hidden y tabIndex lo
+          dejan fuera del alcance de lectores de pantalla y del tabulador, de
+          modo que ninguna persona llega a verlo ni a llenarlo.
+
+          El name, el id y el texto de la etiqueta NO pueden parecerse a un dato
+          de perfil del navegador (empresa, organización, dirección, teléfono,
+          ciudad...). Chrome clasifica los campos por esos tres datos, también
+          en español, y en los de libreta de direcciones ignora el
+          autocomplete="off" de abajo: es una postura suya, no un detalle de
+          versión. Si alguien acepta su perfil guardado al tocar "Nombre", el
+          navegador rellenaría la trampa sin que la persona la vea —el
+          autocompletado no mira si un campo está visible— y su mensaje se
+          descartaría en silencio. A un bot le da igual cómo se llame: rellena
+          todos los inputs de texto que encuentra. */}
+      <div
+        className="pointer-events-none absolute -left-[9999px] top-0 size-0 overflow-hidden opacity-0"
+        aria-hidden
+      >
+        <label htmlFor="referencia">{labels.honeypot}</label>
+        <input
+          id="referencia"
+          name="referencia"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+        />
       </div>
 
       <div className="flex flex-wrap items-center gap-4">

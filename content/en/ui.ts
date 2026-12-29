@@ -191,7 +191,7 @@ export const ui: UIDictionary = {
       messagePlaceholder: "Tell me what you have in mind.",
       submit: "Send message",
       sending: "Sending...",
-      honeypot: "Do not fill in this field",
+      honeypot: "Internal reference",
       validation: {
         name: "Enter your name (at least 2 characters).",
         nameLong: "That name is too long.",

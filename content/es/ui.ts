@@ -189,7 +189,12 @@ export const ui = {
       messagePlaceholder: "Cuéntame en qué estás pensando.",
       submit: "Enviar mensaje",
       sending: "Enviando...",
-      honeypot: "No llenar este campo",
+      // Etiqueta del campo trampa (ver contact-form.tsx). Dos condiciones:
+      // que no diga "no llenar esto", porque eso le avisa al bot de lo que es,
+      // y que no suene a un dato del perfil del navegador (empresa, dirección,
+      // teléfono...), porque entonces el autocompletado de Chrome lo rellenaría
+      // solo y se perdería el mensaje de una persona real.
+      honeypot: "Referencia interna",
       validation: {
         name: "Escribe tu nombre (mínimo 2 caracteres).",
         nameLong: "El nombre es demasiado largo.",

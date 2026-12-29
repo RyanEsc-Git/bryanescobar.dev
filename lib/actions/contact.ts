@@ -24,9 +24,29 @@ function schemaFor(t: Validation) {
     email: z.email(t.email),
     subject: z.string().trim().min(3, t.subject).max(120, t.subjectLong),
     message: z.string().trim().min(20, t.message).max(3000, t.messageLong),
-    // Campo trampa para bots. Debe llegar vacío.
-    website: z.string().max(0).optional(),
   });
+}
+
+/**
+ * Nadie escribe nombre, correo, asunto y veinte caracteres de mensaje en menos
+ * de tres segundos: por debajo de eso el envío es automático.
+ */
+const ESPERA_MINIMA_MS = 3000;
+
+type FormMessages = ReturnType<typeof messagesFor>;
+
+/**
+ * Un envío de bot se descarta devolviendo exactamente la misma respuesta que
+ * uno bueno. Si viera un error sabría qué lo delató y volvería corregido; así
+ * se va creyendo que el mensaje salió. Queda la traza en el log del servidor,
+ * que el bot no ve.
+ */
+function descartar(form: FormMessages, motivo: string): ContactState {
+  console.warn(`Formulario de contacto descartado: ${motivo}.`);
+  return {
+    status: "success",
+    message: form.status.success,
+  };
 }
 
 export async function sendContactMessage(
@@ -37,12 +57,52 @@ export async function sendContactMessage(
   const withEmail = (template: string) =>
     template.replace("{email}", siteConfig.email);
 
+  // Campo trampa: existe en el HTML y parece un campo más, pero está fuera de
+  // la vista y fuera del orden de tabulación, así que solo lo rellena algo que
+  // lea el formulario en crudo.
+  //
+  // El nombre tiene que quedarse lejos de cualquier categoría de la libreta de
+  // direcciones del navegador (empresa, organización, dirección, teléfono...).
+  // Chrome decide qué rellenar por el name, el id y el texto de la etiqueta, y
+  // en esos campos ignora autocomplete="off" a propósito: si alguien acepta su
+  // perfil guardado al tocar "Nombre", el navegador llenaría también la trampa
+  // sin que la persona la vea, y su mensaje se descartaría en silencio. Ese es
+  // justo el fallo que la trampa debía evitar.
+  const trampa = formData.get("referencia");
+  if (typeof trampa === "string" && trampa.trim() !== "") {
+    return descartar(form, "el campo trampa llegó relleno");
+  }
+
+  // Filtro de tiempo. La marca la pone el cliente al abrir la página (ver
+  // contact-form.tsx) porque /contacto se prerenderiza en el build: un sello
+  // puesto por el servidor vendría con la fecha de compilación, no con la de
+  // la visita. Dos limitaciones que eso trae:
+  //   1. Mezcla el reloj del visitante con el del servidor. Por eso solo se
+  //      descarta dentro de una ventana sensata; un reloj desfasado da un
+  //      resultado negativo o absurdo y se deja pasar.
+  //   2. Un bot que ejecute JavaScript puede mentir en el campo o esperar los
+  //      tres segundos. Corta a los que envían al instante, no a todos.
+  // Si el campo no llega (JavaScript desactivado) se deja pasar: es preferible
+  // que entre un mensaje de más a perder el de una persona real.
+  const abiertoEn = formData.get("abiertoEn");
+  const transcurrido =
+    typeof abiertoEn === "string" && abiertoEn !== ""
+      ? Date.now() - Number(abiertoEn)
+      : null;
+  if (
+    transcurrido !== null &&
+    Number.isFinite(transcurrido) &&
+    transcurrido >= 0 &&
+    transcurrido < ESPERA_MINIMA_MS
+  ) {
+    return descartar(form, `se envió en ${transcurrido} ms`);
+  }
+
   const parsed = schemaFor(form.validation).safeParse({
     name: formData.get("name"),
     email: formData.get("email"),
     subject: formData.get("subject"),
     message: formData.get("message"),
-    website: formData.get("website") ?? "",
   });
 
   if (!parsed.success) {

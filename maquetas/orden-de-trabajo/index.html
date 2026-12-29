@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bryan Escobar — maqueta «Orden de trabajo»</title>
+
+<!--
+  MAQUETA. No es el sitio. No comparte una sola línea con la aplicación Next.js
+  que vive en app/ y components/: es un archivo suelto, sin build y sin
+  dependencias, hecho para mirarse al lado del sitio real y decidir.
+
+  La idea: todos los clientes de Bryan tenían papel antes que a él. ClimaTech
+  llevaba el negocio por WhatsApp, el taller anotaba las órdenes a mano, la
+  distribuidora cobraba de memoria. Así que la página se arma como el documento
+  que él reemplaza —una orden de trabajo llena— y no como otro portafolio
+  oscuro con tarjetas.
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+
+<style>
+/* ------------------------------------------------------------------ *
+ * Sistema
+ * ------------------------------------------------------------------ */
+:root{
+  /* Papel de oficina, frío. No es crema: el crema cálido es el fondo por
+     defecto de medio internet y aquí el papel es de talonario, no de libro. */
+  --papel:        #F5F5F1;
+  --papel-alto:   #FCFCFA;
+
+  /* Tinta de bolígrafo: azul de verdad, no un negro teñido de gris. */
+  --tinta:        #16212F;
+  --tinta-media:  #4B596B;
+  --tinta-leve:   #626E80;  /* 4,73:1 sobre el papel */
+
+  /* El amarillo es la copia del talonario: original blanco, copia amarilla,
+     copia rosada. De ahí sale el acento, no de una paleta. */
+  --copia:        #F2C230;
+  --copia-honda:  #D9A50E;
+
+  /* Rojo de sello. Aparece dos veces en toda la página. */
+  --sello:        #B82D1B;
+
+  --raya:         #D7D9D2;
+  --raya-fuerte:  #B6BAB1;
+
+  --borde: 1px solid var(--raya);
+
+  --paso: clamp(1.25rem, 3.2vw, 2.5rem);
+  --ancho: 78rem;
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+
+html{ -webkit-text-size-adjust:100%; }
+
+body{
+  margin:0;
+  background:var(--papel);
+  color:var(--tinta);
+  font-family:"Archivo","Helvetica Neue",Arial,sans-serif;
+  font-size:clamp(0.95rem,0.9rem + 0.2vw,1.0625rem);
+  line-height:1.6;
+  font-variant-numeric:tabular-nums;
+  /* La trama de fondo son los renglones del cuaderno, casi invisibles. */
+  background-image:repeating-linear-gradient(
+    to bottom,
+    transparent 0 31px,
+    rgba(22,33,47,0.035) 31px 32px
+  );
+}
+
+img{ max-width:100%; display:block; }
+
+a{ color:inherit; }
+
+:focus-visible{
+  outline:3px solid var(--sello);
+  outline-offset:3px;
+}
+
+.envoltura{
+  width:min(100% - 2rem, var(--ancho));
+  margin-inline:auto;
+}
+
+/* ------------------------------------------------------------------ *
+ * Piezas del documento
+ * ------------------------------------------------------------------ */
+
+/* El rótulo de campo de un formulario: pequeño, estrecho, en minúscula.
+   Las versalitas con letras separadas son el tic que delata una plantilla,
+   así que aquí la jerarquía la da el ancho de la letra, no la caja. */
+.campo{
+  font-stretch:78%;
+  font-weight:650;
+  font-size:0.78rem;
+  letter-spacing:0.005em;
+  color:var(--tinta-leve);
+  line-height:1.3;
+}
+
+.dato{
+  font-stretch:92%;
+  font-weight:500;
+}
+
+.titular{
+  font-stretch:112%;
+  font-weight:800;
+  line-height:0.95;
+  letter-spacing:-0.022em;
+  margin:0;
+  text-wrap:balance;
+}
+
+.prosa{
+  max-width:34em;
+  color:var(--tinta-media);
+}
+.prosa strong{ color:var(--tinta); font-weight:650; }
+
+/* ------------------------------------------------------------------ *
+ * Barra superior
+ * ------------------------------------------------------------------ */
+.barra{
+  border-bottom:2px solid var(--tinta);
+  background:var(--papel);
+  position:sticky; top:0; z-index:20;
+}
+.barra__fila{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:1rem; padding:0.7rem 0;
+}
+.marca{
+  font-stretch:112%; font-weight:800; letter-spacing:-0.02em;
+  font-size:1.0625rem; text-decoration:none;
+}
+.marca span{ color:var(--tinta-leve); font-weight:500; }
+
+.menu{ display:flex; gap:1.4rem; align-items:center; }
+.menu a{
+  text-decoration:none; font-stretch:88%; font-weight:600; font-size:0.9rem;
+  color:var(--tinta-media); padding-bottom:2px; border-bottom:2px solid transparent;
+}
+.menu a:hover{ color:var(--tinta); border-bottom-color:var(--copia); }
+.menu__idioma{ color:var(--tinta-leve); font-size:0.82rem; font-stretch:78%; }
+.menu__enlaces{ display:contents; }
+
+/* ------------------------------------------------------------------ *
+ * La orden de trabajo (portada)
+ * ------------------------------------------------------------------ */
+.orden{ padding:var(--paso) 0 0; }
+
+.orden__cabecera{
+  display:flex; align-items:flex-end; justify-content:space-between;
+  gap:1rem; flex-wrap:wrap;
+  border-bottom:2px solid var(--tinta);
+  padding-bottom:0.5rem;
+}
+.orden__clase{
+  font-stretch:70%; font-weight:800;
+  font-size:clamp(1.5rem,1rem + 2.4vw,2.6rem);
+  line-height:1; letter-spacing:-0.01em; margin:0;
+}
+.orden__folio{
+  font-stretch:78%; font-weight:600; font-size:0.85rem; color:var(--tinta-leve);
+  display:flex; gap:1.25rem;
+}
+
+.orden__cuerpo{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 15rem;
+  border:2px solid var(--tinta); border-top:0;
+}
+
+/* Los campos: etiqueta a la izquierda, valor a la derecha, renglón abajo.
+   Es la estructura literal de un talonario. */
+.renglon{
+  display:grid;
+  grid-template-columns:7.5rem minmax(0,1fr);
+  gap:1.25rem;
+  padding:0.95rem var(--paso);
+  border-bottom:var(--borde);
+  align-items:baseline;
+}
+.renglon:last-child{ border-bottom:0; }
+
+.renglon__valor{
+  font-stretch:100%; font-weight:600;
+  font-size:clamp(1.0625rem,0.95rem + 0.6vw,1.45rem);
+  line-height:1.25; letter-spacing:-0.012em;
+}
+.renglon--ancho .renglon__valor{
+  font-stretch:108%; font-weight:750;
+  font-size:clamp(1.5rem,1.05rem + 2.1vw,2.6rem);
+  line-height:1.05; letter-spacing:-0.025em;
+}
+.renglon__valor em{
+  font-style:normal;
+  /* El subrayado amarillo es la marca del resaltador sobre la copia. */
+  background:linear-gradient(to top, var(--copia) 0 0.34em, transparent 0.34em);
+  padding-inline:0.08em;
+}
+
+/* La columna de la derecha es la foto grapada al expediente. */
+.expediente{
+  border-left:2px solid var(--tinta);
+  background:var(--copia);
+  display:flex; flex-direction:column;
+}
+.expediente__foto{
+  flex:1; display:flex; align-items:flex-end; justify-content:center;
+  overflow:hidden; min-height:13rem;
+  background:var(--papel-alto);
+  border-bottom:2px solid var(--tinta);
+}
+.expediente__foto img{
+  width:100%; max-width:12rem;
+}
+.expediente__pie{
+  background:var(--copia);
+  padding:0.6rem var(--paso) 0.65rem;
+  font-stretch:78%; font-weight:650; font-size:0.78rem;
+  line-height:1.35;
+}
+
+.orden__acciones{
+  display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center;
+  padding:1.1rem 0 0;
+}
+
+.boton{
+  display:inline-block; text-decoration:none;
+  font-stretch:88%; font-weight:700; font-size:0.95rem;
+  padding:0.72rem 1.3rem;
+  border:2px solid var(--tinta);
+  background:var(--tinta); color:var(--papel-alto);
+}
+.boton:hover{ background:var(--copia); color:var(--tinta); }
+.boton--vacio{ background:transparent; color:var(--tinta); }
+.boton--vacio:hover{ background:var(--tinta); color:var(--papel-alto); }
+
+/* El sello. Es el único elemento en versalitas de toda la página, porque un
+   sello de hule es así de verdad; y es el único gesto suelto del diseño. */
+.sello{
+  margin-left:auto;
+  border:3px solid var(--sello);
+  color:var(--sello);
+  padding:0.3rem 0.8rem 0.35rem;
+  font-stretch:70%; font-weight:800; font-size:0.9rem;
+  text-transform:uppercase; letter-spacing:0.04em; line-height:1.15;
+  text-align:center;
+  transform:rotate(-4deg);
+  opacity:0.88;
+}
+.sello span{ display:block; font-stretch:88%; font-weight:600; font-size:0.62rem; letter-spacing:0.08em; }
+
+@media (prefers-reduced-motion: no-preference){
+  /* Un solo momento de movimiento en toda la página: el sello cae. */
+  .sello{ animation:sellar 520ms cubic-bezier(.2,1.5,.4,1) 420ms backwards; }
+  @keyframes sellar{
+    from{ transform:rotate(-14deg) scale(2.4); opacity:0; }
+    to  { transform:rotate(-4deg)  scale(1);   opacity:0.88; }
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Secciones
+ * ------------------------------------------------------------------ */
+.bloque{ padding:clamp(3rem,7vw,5.5rem) 0 0; }
+
+.bloque__cabecera{
+  display:flex; align-items:baseline; justify-content:space-between;
+  gap:1rem; flex-wrap:wrap;
+  border-bottom:2px solid var(--tinta);
+  padding-bottom:0.5rem; margin-bottom:1.6rem;
+}
+.bloque__titulo{
+  font-stretch:106%; font-weight:800; letter-spacing:-0.025em;
+  font-size:clamp(1.4rem,1rem + 1.7vw,2.1rem); line-height:1; margin:0;
+}
+
+/* ------------------------------------------------------------------ *
+ * El libro de trabajos: una tabla de verdad
+ * ------------------------------------------------------------------ */
+.libro{ width:100%; border-collapse:collapse; }
+
+.libro thead th{
+  text-align:left; padding:0 0 0.5rem;
+  border-bottom:var(--borde);
+  font-stretch:78%; font-weight:650; font-size:0.78rem; color:var(--tinta-leve);
+}
+.libro th:last-child, .libro td:last-child{ text-align:right; }
+
+.libro tbody td{
+  padding:0.95rem 0.75rem 0.95rem 0;
+  border-bottom:var(--borde);
+  vertical-align:baseline;
+}
+.libro tbody tr:hover{ background:var(--papel-alto); }
+.libro tbody tr:hover .libro__nombre{
+  background:linear-gradient(to top, var(--copia) 0 0.3em, transparent 0.3em);
+}
+
+.libro__anio{ color:var(--tinta-leve); font-stretch:88%; font-weight:600; width:4.5rem; }
+.libro__nombre{
+  font-stretch:104%; font-weight:750; letter-spacing:-0.018em;
+  font-size:clamp(1.05rem,0.98rem + 0.4vw,1.3rem);
+  text-decoration:none;
+}
+.libro__que{ color:var(--tinta-media); font-stretch:92%; }
+.libro__stack{ color:var(--tinta-leve); font-size:0.84rem; font-stretch:82%; }
+
+.estado{
+  font-stretch:78%; font-weight:700; font-size:0.76rem;
+  padding:0.18rem 0.5rem 0.22rem;
+  border:1.5px solid var(--tinta);
+  white-space:nowrap;
+}
+.estado--vivo{ background:var(--copia); }
+.estado--entregado{ background:transparent; color:var(--tinta-media); border-color:var(--raya-fuerte); }
+
+/* ------------------------------------------------------------------ *
+ * El caso destacado
+ * ------------------------------------------------------------------ */
+.caso{
+  border:2px solid var(--tinta);
+  background:var(--papel-alto);
+}
+.caso__lamina{ border-bottom:2px solid var(--tinta); }
+.caso__lamina img{ width:100%; }
+
+.caso__reja{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));
+}
+.caso__celda{
+  padding:1rem var(--paso) 1.1rem;
+  border-right:var(--borde);
+}
+.caso__celda:last-child{ border-right:0; }
+.caso__cifra{
+  font-stretch:108%; font-weight:800; letter-spacing:-0.03em;
+  font-size:clamp(1.7rem,1.2rem + 2vw,2.5rem); line-height:1; margin:0.15rem 0 0;
+}
+.caso__texto{
+  padding:1.3rem var(--paso) 1.5rem;
+  border-top:var(--borde);
+}
+
+/* ------------------------------------------------------------------ *
+ * Lo que decidí no construir — el bloque de la copia amarilla
+ * ------------------------------------------------------------------ */
+.copia{
+  background:var(--copia);
+  border:2px solid var(--tinta);
+  margin-top:clamp(3rem,7vw,5.5rem);
+}
+.copia__intro{
+  padding:1.6rem var(--paso) 1.1rem;
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
+  gap:var(--paso); align-items:end;
+}
+.copia__titulo{
+  font-stretch:112%; font-weight:800; letter-spacing:-0.03em;
+  font-size:clamp(1.6rem,1.1rem + 2.2vw,2.6rem); line-height:0.98; margin:0;
+}
+.copia__intro p{ margin:0; color:#5C4A0B; max-width:38em; }
+
+.renuncias{ list-style:none; margin:0; padding:0; border-top:2px solid var(--tinta); }
+.renuncias li{
+  display:grid; grid-template-columns:minmax(0,13rem) minmax(0,1fr);
+  gap:var(--paso);
+  padding:0.95rem var(--paso);
+  border-bottom:1px solid rgba(22,33,47,0.22);
+}
+.renuncias li:last-child{ border-bottom:0; }
+.renuncias b{ font-stretch:96%; font-weight:750; letter-spacing:-0.012em; }
+.renuncias span{ color:#5C4A0B; }
+
+/* ------------------------------------------------------------------ *
+ * Totales y cierre
+ * ------------------------------------------------------------------ */
+.totales{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));
+  border:2px solid var(--tinta); border-bottom:0;
+  margin-top:clamp(3rem,7vw,5.5rem);
+}
+.totales div{ padding:1.1rem var(--paso) 1.2rem; border-right:var(--borde); }
+.totales div:last-child{ border-right:0; }
+.totales b{
+  display:block; margin-top:0.1rem;
+  font-stretch:108%; font-weight:800; letter-spacing:-0.03em;
+  font-size:clamp(1.9rem,1.3rem + 2.4vw,2.9rem); line-height:1;
+}
+
+.cierre{
+  border:2px solid var(--tinta);
+  background:var(--tinta); color:var(--papel);
+  padding:clamp(1.6rem,4vw,2.6rem) var(--paso);
+  display:grid; grid-template-columns:minmax(0,1fr) auto;
+  gap:var(--paso); align-items:center;
+}
+.cierre h2{
+  font-stretch:112%; font-weight:800; letter-spacing:-0.03em;
+  font-size:clamp(1.6rem,1.1rem + 2.4vw,2.8rem); line-height:0.98; margin:0 0 0.5rem;
+  max-width:16em;
+}
+.cierre p{ margin:0; color:#A9B6C6; max-width:30em; }
+.cierre .boton{ background:var(--copia); color:var(--tinta); border-color:var(--copia); }
+.cierre .boton:hover{ background:var(--papel); border-color:var(--papel); }
+
+.firma{
+  border-top:var(--borde); margin-top:clamp(2.5rem,5vw,4rem);
+  padding:1.1rem 0 2.5rem;
+  display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap;
+  color:var(--tinta-leve); font-size:0.84rem; font-stretch:88%;
+}
+.firma a{ color:var(--tinta-media); }
+
+/* ------------------------------------------------------------------ *
+ * Pantallas angostas
+ * ------------------------------------------------------------------ */
+@media (max-width: 62rem){
+  .orden__cuerpo{ grid-template-columns:1fr; }
+  .expediente{ border-left:0; border-top:2px solid var(--tinta); flex-direction:row; align-items:stretch; }
+  .expediente__foto{ min-height:0; border-bottom:0; border-right:2px solid var(--tinta); }
+  .expediente__foto img{ max-width:7rem; }
+  .expediente__pie{ display:flex; align-items:center; }
+  .copia__intro{ grid-template-columns:1fr; align-items:start; }
+  .cierre{ grid-template-columns:1fr; }
+}
+
+@media (max-width: 46rem){
+  .menu__enlaces{ display:none; }
+  .renglon{ grid-template-columns:1fr; gap:0.2rem; padding:0.8rem var(--paso); }
+  .renuncias li{ grid-template-columns:1fr; gap:0.15rem; }
+  .libro__que, .libro thead th:nth-child(3){ display:none; }
+  .caso__celda{ border-right:0; border-bottom:var(--borde); }
+  .sello{ margin-left:0; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="barra">
+  <div class="envoltura barra__fila">
+    <a class="marca" href="#">bryanescobar<span>.dev</span></a>
+    <nav class="menu">
+      <span class="menu__enlaces">
+        <a href="#libro">Trabajos</a>
+        <a href="#caso">ClimaTech</a>
+        <a href="#criterio">Criterio</a>
+        <a href="#contacto">Contacto</a>
+      </span>
+      <span class="menu__idioma">ES / EN</span>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============================================================ -->
+  <!-- Portada: la orden de trabajo                                  -->
+  <!-- ============================================================ -->
+  <section class="orden">
+    <div class="envoltura">
+
+      <div class="orden__cabecera">
+        <h1 class="orden__clase">Orden de trabajo</h1>
+        <div class="orden__folio">
+          <span>Folio 001</span>
+          <span>El Salvador</span>
+          <span>Abierta desde 2024</span>
+        </div>
+      </div>
+
+      <div class="orden__cuerpo">
+        <div>
+          <div class="renglon">
+            <span class="campo">Cliente</span>
+            <span class="renglon__valor">Negocios que todavía anotan en papel</span>
+          </div>
+
+          <div class="renglon renglon--ancho">
+            <span class="campo">Trabajo<br>solicitado</span>
+            <span class="renglon__valor">Convertir esa libreta en un sistema que <em>usen todos los días</em></span>
+          </div>
+
+          <div class="renglon">
+            <span class="campo">Alcance</span>
+            <span class="renglon__valor" style="font-weight:500">
+              Entender el proceso, modelar los datos, construir, desplegar en
+              servidor y mantenerlo andando.
+            </span>
+          </div>
+
+          <div class="renglon">
+            <span class="campo">Responsable</span>
+            <span class="renglon__valor">Bryan Escobar · desarrollador full stack</span>
+          </div>
+        </div>
+
+        <aside class="expediente">
+          <div class="expediente__foto">
+            <img src="recursos/retrato.png" alt="Retrato ilustrado de Bryan Escobar">
+          </div>
+          <div class="expediente__pie">
+            Ingeniería en Sistemas y Redes,<br>5.º año · Universidad Gerardo Barrios
+          </div>
+        </aside>
+      </div>
+
+      <div class="orden__acciones">
+        <a class="boton" href="#libro">Ver los trabajos</a>
+        <a class="boton boton--vacio" href="#contacto">Escribirme</a>
+        <a class="boton boton--vacio" href="#">Descargar CV</a>
+        <div class="sello">Recibido<span>2024 · 2026</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- El libro de trabajos                                          -->
+  <!-- ============================================================ -->
+  <section class="bloque" id="libro">
+    <div class="envoltura">
+      <div class="bloque__cabecera">
+        <h2 class="bloque__titulo">Libro de trabajos</h2>
+        <p class="campo" style="margin:0">Cinco entregados · cuatro corriendo hoy</p>
+      </div>
+
+      <table class="libro">
+        <thead>
+          <tr>
+            <th scope="col">Año</th>
+            <th scope="col">Sistema</th>
+            <th scope="col">Para quién</th>
+            <th scope="col">Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="libro__anio">2026</td>
+            <td>
+              <a class="libro__nombre" href="#caso">ClimaTech</a>
+              <div class="libro__stack">Astro · React · Firebase · Vercel</div>
+            </td>
+            <td class="libro__que">Climatización y cámaras, La Unión<br>Sitio público y panel de operación</td>
+            <td><span class="estado estado--vivo">En producción</span></td>
+          </tr>
+          <tr>
+            <td class="libro__anio">2026</td>
+            <td>
+              <a class="libro__nombre" href="#">ID Inventory</a>
+              <div class="libro__stack">PWA · Supabase · PostgreSQL · IndexedDB</div>
+            </td>
+            <td class="libro__que">Construcción<br>Inventario de obra que funciona sin señal</td>
+            <td><span class="estado estado--vivo">En producción</span></td>
+          </tr>
+          <tr>
+            <td class="libro__anio">2026</td>
+            <td>
+              <a class="libro__nombre" href="#">SGTT</a>
+              <div class="libro__stack">React · Node · SQLite · nginx · PM2</div>
+            </td>
+            <td class="libro__que">Taller Tony<br>Órdenes, inventario y cuentas por cobrar</td>
+            <td><span class="estado estado--vivo">En producción</span></td>
+          </tr>
+          <tr>
+            <td class="libro__anio">2026</td>
+            <td>
+              <a class="libro__nombre" href="#">Taller Tony — Landing</a>
+              <div class="libro__stack">Astro · Canvas · 240 fotogramas</div>
+            </td>
+            <td class="libro__que">Taller Tony<br>Animación de scroll pintada cuadro a cuadro</td>
+            <td><span class="estado estado--entregado">Entregado</span></td>
+          </tr>
+          <tr>
+            <td class="libro__anio">2025</td>
+            <td>
+              <a class="libro__nombre" href="#">Distribuidora Escobar</a>
+              <div class="libro__stack">Node · Express · SQLite · JWT</div>
+            </td>
+            <td class="libro__que">Distribución de huevos<br>Ventas, inventario y cobros</td>
+            <td><span class="estado estado--vivo">En producción</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- Caso destacado                                                -->
+  <!-- ============================================================ -->
+  <section class="bloque" id="caso">
+    <div class="envoltura">
+      <div class="bloque__cabecera">
+        <h2 class="bloque__titulo">ClimaTech, de cerca</h2>
+        <p class="campo" style="margin:0">climatechinfo.com</p>
+      </div>
+
+      <article class="caso">
+        <div class="caso__lamina">
+          <img src="recursos/climatech.png"
+               alt="Inicio de la landing de ClimaTech: titular de servicios, tarjeta de cotización y franja de cifras">
+        </div>
+
+        <div class="caso__reja">
+          <div class="caso__celda">
+            <span class="campo">Aplicaciones</span>
+            <p class="caso__cifra">2</p>
+            <span class="dato" style="color:var(--tinta-media)">landing y panel</span>
+          </div>
+          <div class="caso__celda">
+            <span class="campo">Módulos del panel</span>
+            <p class="caso__cifra">7</p>
+            <span class="dato" style="color:var(--tinta-media)">citas, cobros, planilla…</span>
+          </div>
+          <div class="caso__celda">
+            <span class="campo">Personas que lo usan</span>
+            <p class="caso__cifra">4</p>
+            <span class="dato" style="color:var(--tinta-media)">a diario</span>
+          </div>
+          <div class="caso__celda">
+            <span class="campo">Infraestructura</span>
+            <p class="caso__cifra">$0</p>
+            <span class="dato" style="color:var(--tinta-media)">al mes</span>
+          </div>
+        </div>
+
+        <div class="caso__texto">
+          <p class="prosa" style="margin:0 0 0.9rem">
+            El negocio entero vivía en WhatsApp. Las citas se acordaban por
+            mensaje, los cobros se recordaban de memoria y la planilla se
+            calculaba el viernes repasando conversaciones.
+          </p>
+          <p class="prosa" style="margin:0">
+            Ahora son dos aplicaciones en subdominios distintos: una landing en
+            Astro que sale del build como HTML estático, y un panel en React
+            para los cuatro que trabajan ahí. <strong>Sin servidor propio</strong>,
+            así que las reglas de Firestore son la única frontera entre un
+            técnico y los datos que no le tocan.
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- Criterio: lo que decidí no construir                          -->
+  <!-- ============================================================ -->
+  <section id="criterio">
+    <div class="envoltura">
+      <div class="copia">
+        <div class="copia__intro">
+          <h2 class="copia__titulo">Lo que decidí<br>no construir</h2>
+          <p>
+            Un portafolio enseña lo que uno hizo. Esto es lo otro: las cosas que
+            cada sistema podía tener y no tiene, porque el negocio no las
+            aguantaba. Cada una se sostiene en cómo trabaja el cliente de verdad.
+          </p>
+        </div>
+
+        <ul class="renuncias">
+          <li>
+            <b>Precios en el sitio de ClimaTech</b>
+            <span>Es lo primero que pregunta todo cliente, y publicar una tabla
+            habría obligado a inventar rangos que no se pueden sostener: cada
+            instalación depende del espacio. El sitio entero empuja a un botón.</span>
+          </li>
+          <li>
+            <b>Reseñas y cifras de relleno</b>
+            <span>Un sitio nuevo se ve vacío y la salida fácil son testimonios
+            inventados. No hay ninguno: las fotos son trabajos del equipo y cada
+            número lo confirmó el cliente.</span>
+          </li>
+          <li>
+            <b>Firebase Storage</b>
+            <span>Era la opción natural para las fotos, pero obliga a salir del
+            plan gratuito. Con imágenes que cambian pocas veces al año, servirlas
+            desde el despliegue cuesta cero y rinde igual.</span>
+          </li>
+          <li>
+            <b>El botón de borrar, en SGTT</b>
+            <span>Un registro borrado se lleva la trazabilidad contable. Se anula
+            con auditoría —quién, cuándo y por qué— y el historial queda intacto.</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Totales, como al pie de una factura -->
+      <div class="totales">
+        <div><span class="campo">Proyectos entregados</span><b>5</b></div>
+        <div><span class="campo">Corriendo hoy</span><b>4</b></div>
+        <div><span class="campo">Clientes externos</span><b>2</b></div>
+        <div><span class="campo">Construyendo desde</span><b>2024</b></div>
+      </div>
+
+      <div class="cierre" id="contacto">
+        <div>
+          <h2>¿Tu negocio todavía funciona con una libreta?</h2>
+          <p>
+            Contame cómo lo llevás hoy y qué se te pierde en el camino. De ahí
+            sale el sistema; no al revés.
+          </p>
+        </div>
+        <a class="boton" href="#">Escribirme</a>
+      </div>
+
+      <div class="firma">
+        <span>Bryan Escobar · El Salvador</span>
+        <span>
+          <a href="#">GitHub</a> ·
+          <a href="#">LinkedIn</a> ·
+          <a href="#">bryan79escobar@gmail.com</a>
+        </span>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+</body>
+</html>
